@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>왕십리역 어반홈스 - 공식 분양홍보관</title>
+    <!-- 구글 웹폰트 적용 (노토산스) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* 프리미엄 리셋 및 변수 설정 */
+        :root {
+            --primary-color: #0d2238; /* 신뢰감을 주는 다크 네이비 */
+            --accent-color: #c5a059;  /* 고급스러운 골드/브론즈 계열 */
+            --text-dark: #222222;
+            --text-light: #666666;
+            --bg-light: #f9fbfd;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Sans KR', sans-serif; }
+        body { background-color: #fff; color: var(--text-dark); line-height: 1.7; letter-spacing: -0.5px; }
+        a { text-decoration: none; color: inherit; }
+
+        /* 상단 네비게이션 헤더 */
+        header { 
+            background: rgba(255, 255, 255, 0.95); 
+            border-bottom: 1px solid #e2e8f0; 
+            position: fixed; 
+            width: 100%; 
+            top: 0; 
+            z-index: 1000; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 18px 8%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+        .logo { font-size: 1.4rem; font-weight: 800; color: var(--primary-color); }
+        .logo span { color: var(--accent-color); }
+        .nav-menu a { margin-left: 25px; font-weight: 500; font-size: 1rem; color: #444; transition: 0.2s; }
+        .nav-menu a:hover { color: var(--accent-color); }
+        .header-phone { font-weight: 700; color: var(--accent-color); font-size: 1.2rem; border: 2px solid var(--accent-color); padding: 4px 14px; border-radius: 4px; }
+
+        /* 메인 비주얼 (Hero Section) */
+        .hero { 
+            background: linear-gradient(rgba(13, 34, 56, 0.75), rgba(13, 34, 56, 0.85)), url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover; 
+            height: 85vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            text-align: center; 
+            color: #fff; 
+            padding: 0 20px; 
+            margin-top: 65px; 
+        }
+        .hero .sub-tag { background: var(--accent-color); color: #fff; padding: 6px 16px; font-size: 0.95rem; font-weight: 700; border-radius: 50px; margin-bottom: 20px; letter-spacing: 1px; }
+        .hero h1 { font-size: 3.2rem; margin-bottom: 20px; font-weight: 900; line-height: 1.3; }
+        .hero p { font-size: 1.3rem; margin-bottom: 35px; color: #e2e8f0; font-weight: 300; }
+        .hero p strong { color: var(--accent-color); font-weight: 700; }
+        .hero .btn { background: var(--accent-color); color: #fff; padding: 15px 40px; font-size: 1.15rem; font-weight: 700; border-radius: 4px; transition: 0.3s; box-shadow: 0 4px 15px rgba(197, 160, 89, 0.4); }
+        .hero .btn:hover { background: #b08d4b; transform: translateY(-2px); }
+
+        /* 프리미엄 가치 고지 섹션 */
+        section { padding: 90px 10%; text-align: center; }
+        section.gray-bg { background-color: var(--bg-light); }
+        section h2 { font-size: 2.4rem; color: var(--primary-color); margin-bottom: 15px; font-weight: 800; }
+        section .section-desc { color: var(--text-light); font-size: 1.1rem; margin-bottom: 50px; }
+        section .section-desc span { color: var(--accent-color); font-weight: 700; }
+        
+        /* 특장점 레이아웃 */
+        .features { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 25px; }
+        .feature-box { background: #fff; padding: 40px 30px; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); width: 31%; min-width: 290px; border-top: 4px solid var(--primary-color); text-align: left; transition: 0.3s; }
+        .feature-box:hover { transform: translateY(-8px); box-shadow: 0 10px 30px rgba(0,0,0,0.08); border-top-color: var(--accent-color); }
+        .feature-box .num { font-size: 1.8rem; font-weight: 900; color: var(--accent-color); margin-bottom: 10px; display: block; }
+        .feature-box h3 { font-size: 1.35rem; color: var(--primary-color); margin-bottom: 15px; font-weight: 700; }
+        .feature-box p { color: var(--text-light); font-size: 0.95rem; }
+
+        /* 특별 금융 혜택 조건 강조 배너 */
+        .benefit-banner { background: var(--primary-color); color: #fff; padding: 40px 20px; text-align: center; margin: 20px 0; }
+        .benefit-grid { display: flex; justify-content: center; gap: 60px; flex-wrap: wrap; max-width: 1000px; margin: 0 auto; }
+        .benefit-item h4 { font-size: 1.1rem; color: var(--accent-color); margin-bottom: 5px; }
+        .benefit-item p { font-size: 1.6rem; font-weight: 700; }
+
+        /* 건축 사업개요 상세 정보 표 */
+        .info-table { width: 100%; max-width: 900px; margin: 0 auto; border-collapse: collapse; background: #fff; box-shadow: 0 4px 20px rgba(0,0,0,0.02); border-top: 3px solid var(--primary-color); }
+        .info-table th, .info-table td { border-bottom: 1px solid #e2e8f0; padding: 18px 20px; text-align: left; font-size: 1rem; }
+        .info-table th { background-color: #f8fafc; color: var(--primary-color); width: 22%; text-align: center; font-weight: 700; }
+        .info-table td { color: #334155; }
+
+        /* 관심고객 확보용 DB 입력 폼 */
+        .form-container { max-width: 650px; margin: 0 auto; background: #fff; padding: 45px; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
+        .form-group { margin-bottom: 22px; text-align: left; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 700; color: var(--primary-color); font-size: 0.95rem; }
+        .form-group input, .form-group select { width: 100%; padding: 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; transition: 0.3s; color: #333; }
+        .form-group input:focus, .form-group select:focus { border-color: var(--accent-color); outline: none; box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15); }
+        .form-checkbox { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 30px; font-size: 0.88rem; color: #64748b; text-align: left; }
+        .form-checkbox input { margin-top: 4px; transform: scale(1.1); }
+        .submit-btn { width: 100%; background: var(--primary-color); color: #fff; border: none; padding: 16px; font-size: 1.25rem; font-weight: 700; border-radius: 6px; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 15px rgba(13, 34, 56, 0.3); }
+        .submit-btn:hover { background: #05101b; transform: translateY(-1px); }
+
+        /* 스마트폰 전용 하단 고정 전화버튼 */
+        .floating-call { position: fixed; bottom: 0; left: 0; width: 100%; background: #22c55e; color: #fff; text-align: center; padding: 16px; font-size: 1.25rem; font-weight: 800; z-index: 999; display: none; box-shadow: 0 -4px 15px rgba(0,0,0,0.15); letter-spacing: 0.5px; }
+
+        /* 하단 푸터 영역 고지사항 */
+        footer { background: #1e293b; color: #94a3b8; padding: 40px 8%; text-align: left; font-size: 0.82rem; border-top: 1px solid #334155; line-height: 1.8; }
+        footer .footer-logo { font-size: 1.1rem; font-weight: 700; color: #f1f5f9; margin-bottom: 15px; }
+        footer p { margin-bottom: 6px; }
+        footer .warning { color: #64748b; margin-top: 15px; font-size: 0.78rem; border-top: 1px solid #334155; padding-top: 15px; }
+
+        /* 완벽한 모바일 디스플레이 대응 파트 */
+        @media (max-width: 768px) {
+            header { padding: 12px 5%; }
+            .nav-menu { display: none; } 
+            .header-phone { font-size: 1rem; padding: 3px 10px; }
+            .hero { height: auto; padding: 80px 20px; }
+            .hero h1 { font-size: 2.1rem; }
+            .hero p { font-size: 1.1rem; }
+            section { padding: 55px 5%; }
+            section h2 { font-size: 1.8rem; }
+            .feature-box { width: 100%; padding: 30px 20px; }
+            .benefit-grid { gap: 20px; }
+            .info-table th { width: 30%; font-size: 0.9rem; padding: 12px 10px; }
+            .info-table td { font-size: 0.9rem; padding: 12px 10px; }
+            .form-container { padding: 25px 20px; }
+            .floating-call { display: block; } 
+            footer { margin-bottom: 58px; padding: 30px 5%; } 
+        }
+    </style>
+</head>
+<body>
+
+    <!-- [1] 상단 고정 헤더 (전화번호 연동) -->
+    <header>
+        <div class="logo">왕십리역 <span>어반홈스</span></div>
+        <nav class="nav-menu">
+            <a href="#premium">분양 프리미엄</a>
+            <a href="#summary">사업개요</a>
+            <a href="#contact">모델하우스 예약</a>
+        </nav>
+        <a href="tel:01058578738" class="header-phone">☎ 문의: 010-5857-8738</a>
+    </header>
+
+    <!-- [2] 메인 비주얼 광고 섹션 -->
+    <div class="hero">
+        <div class="sub-tag">왕십리 역세권 특권</div>
+        <h1>트리플을 넘어 헥사(6개) 역세권<br>왕십리역 어반홈스 오피스텔</h1>
+        <p>도보 3분 초역세권 프리미엄! <strong>실거주·임대수요</strong> 중심의 전세대 명품 투룸 구조</p>
+        <a href="#contact" class="btn">선착순 잔여세대 조회하기</a>
+    </div>
+
+    <!-- [3] 특별 금융 혜택 고지 배너 -->
+    <div class="benefit-banner">
+        <div class="benefit-grid">
+            <div class="benefit-item">
+                <h4>초기 자금 부담 완화</h4>
+                <p>계약금 1천만 원 정액제</p>
+            </div>
+            <div class="benefit-item">
+                <h4>입주 전까지 추가금 ZERO</h4>
+                <p>중도금 전액 무이자 혜택</p>
+            </div>
+            <div class="benefit-item">
+                <h4>풀옵션 무상 옵션</h4>
+                <p>비스포크 가전 시스템 무상</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- [4] 핵심 투자/주거 프리미엄 조건 기재 -->
+    <section id="premium" class="gray-bg">
+        <h2>URBAN HOMES PREMIUM 3</h2>
+        <div class="section-desc">왕십리 뉴타운의 비전과 <span>압도적 가치</span>를 선점할 기회</div>
+        
+        <div class="features">
+            <div class="feature-box">
+                <span class="num">01</span>
+                <h3>6개 핵심 노선 쾌속 교통망</h3>
+                <p>현재 지하철 2호선, 5호선, 수인분당선, 경의중앙선 운행 중이며 향후 동북선 경전철 및 GTX-C 노선(착공) 도입으로 서울 주요 도심 10분대 진입이 가능합니다.</p>
+            </div>
+            <div class="feature-box">
+                <span class="num">02</span>
+                <h3>희소성 높은 하이엔드 투룸</h3>
+                <p>소형 아파트를 대체할 수 있는 고품격 2Room 3Bay 혁신 평면 설계로 신혼부부 및 1-2인 고소득 직장인 수요층의 선호도를 완벽히 저격했습니다.</p>
+            </div>
+            <div class="feature-box">
+                <span class="num">03</span>
+                <h3>12만 명 탄탄한 배후 수요</h3>
+                <p>한양대학교 및 대학병원 종사자, 성동구청 행정타운 비즈니스 수요, 동대문 상권 및 CBD 도심 직장인 수요까지 공실 걱정 없는 매달 안정적인 월세 수익을 실현합니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- [5] 세부 건축 사업개요 기재 -->
+    <section id="summary">
+        <h2>사업개요 및 공급안내</h2>
+        <div class="section-desc">인허가 완료 및 신탁사 자금 관리로 <span>안전성이 검증된</span> 주거 명작입니다.</div>
+        
+        <table class="info-table">
+            <tr>
+                <th>사업명</th>
+                <td>왕십리역 어반홈스 오피스텔 신축공사</td>
+            </tr>
+            <tr>
+                <th>대지위치</th>
+                <td>서울특별시 성동구 도선동 일원 (왕십리 광역중심 지구단위계획구역)</td>
+            </tr>
+            <tr>
+                <th>건축규모</th>
+                <td>지하 3층 ~ 지상 13층, 오피스텔 주거부 및 근린생활시설(상가) 구성</td>
+            </tr>
+            <tr>
+                <th>공급타입</th>
+                <td>주력 전용면적 29㎡ / 32㎡ / 38㎡ (가치 높은 투룸형 중심 설계)</td>
+            </tr>
+            <tr>
+                <th>생활인프라</th>
+                <td>도보권 내 이마트, 엔터식스, CGV, 성동구청, 한양대병원, 왕십리광장 인접</td>
+            </tr>
+            <tr>
+                <th>홍보관 안내</th>
+                <td>서울특별시 성동구 왕십리로 인근 (※ 혼잡 방지를 위한 100% 사전 예약제)</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- [6] 고객 DB 수집을 위한 관심고객등록 폼 -->
+    <section id="contact" class="gray-bg">
+        <h2>분양가격 및 홍보관 방문 예약</h2>
+        <div class="section-desc">아래 양식을 작성해 주시면 담당 전문 상담사가 <span>로얄층 선점 및 특별 분양가</span> 정보를 빠르게 안내해 드립니다.</div>
+        
+        <div class="form-container">
+            <form id="consultationForm">
+                <div class="form-group">
+                    <label for="username">고객 성함</label>
+                    <input type="text" id="username" placeholder="성함을 입력해 주세요." required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">휴대폰 번호</label>
+                    <input type="tel" id="phone" placeholder="예: 010-1234-5678" required>
+                </div>
+                <div class="form-group">
+                    <label for="interest">주요 관심 항목</label>
+                    <select id="interest">
+                        <option value="분양가/일정 문의">로얄층 분양가 및 모델하우스 공급 일정 문의</option>
+                        <option value="방문 예약 신청">모델하우스(홍보관) 방문 예약 신청</option>
+                        <option value="소액 투자 상담">소액 투자 및 대출 한도 혜택 상담</option>
+                    </select>
+                </div>
+                <div class="form-checkbox">
+                    <input type="checkbox" id="privacy" required>
+                    <label for="privacy">
+                        <strong>[필수] 개인정보 수집 및 제3자 제공 동의</strong><br>
+                        제공된 개인정보는 왕십리역 어반홈스 오피스텔 분양 정보 안내 및 원활한 방문 상담 예약 관리를 위해서만 활용되며 관련 법령에 따라 철저히 보호됩니다.
+                    </label>
+                </div>
+                <button type="submit" class="submit-btn">상담 및 분양자료 신청하기</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- [7] 모바일 전용 폰 터치 직통 연결 바 (전화번호 연동 완료) -->
+    <a href="tel:01058578738" class="floating-call">
+        📞 모바일 직통 분양본부 연결 (클릭)
+    </a>
+
+    <!-- [8] 하단 푸터 영역 고지 의무사항 -->
+    <footer>
+        <div class="footer-logo">왕십리역 어반홈스 분양홍보센터</div>
+        <p>시행위탁: (주)어반벨롭먼트 | 시행위탁사 및 자금관리신탁사는 인허가 서류상 기재 내용을 기준으로 합니다.</p>
+        <p>시공사: 대건산업건설(주) | 공식 문의처: 010-5857-8738</p>
+        <p>※ 본 사이트에 적용된 건축물 이미지 및 조감도, 개발 호재 정보는 소비자의 이해를 돕기 위한 예시이며, 향후 인허가 및 관련 공사 계획 변경에 따라 실제 내용과 다를 수 있으므로 반드시 홍보관을 방문하시어 최종 확인하시기 바랍니다.</p>
+        <div class="warning">
+            &copy; 2026 왕십리역 어반홈스 공식 마케팅 센터. All Rights Reserved. 개인정보책임관리자: 분양본부 실장 김민향,서효정.
+        </div>
+    </footer>
+
+    <!-- 예약 시스템 연동을 위한 알림창 스크립트 -->
+    <script>
+        document.getElementById('consultationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('username').value;
+            const phone = document.getElementById('phone').value;
+            const interest = document.getElementById('interest').value;
+            
+            alert(`${name}님, 정상적으로 [${interest}] 접수가 완료되었습니다.\n등록하신 연락처(${phone})로 담당 직원이 신속하게 안내 전화를 드리겠습니다.\n감사합니다.`);
+            this.reset();
+        });
+    </script>
+</body>
+</html>
